@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WonderFood קייטרינג</title>
+<meta name="description" content="וונדרפוד – קייטרינג לאירוסין ולאירועים בירושלים והסביבה מאז 2018. קבלת פנים, אירועים משודרגים, אירועים סטנדרט ותפריטי שבת, בכשרות המהודרת של בד״ץ שארית ישראל. בחרו תפריט באתר וקבלו סיכום PDF.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WonderFood – אירוע בטעם נפלא">
+<meta property="og:description" content="קייטרינג לאירוסין, אירועים ושבתות בכשרות המהודרת של בד״ץ שארית ישראל. בחרו תפריט וקבלו סיכום מוכן.">
+<meta property="og:image" content="images/og.jpg">
+<link rel="icon" href="images/favicon.png">
+<link rel="preload" href="fonts/assistant-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=20261203a">
+<link rel="stylesheet" href="css/style.css?v=20261203a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"WonderFood – וונדרפוד קייטרינג","telephone":"+972-54-841-0444","email":"r0548410444@gmail.com","areaServed":"ירושלים והסביבה","foundingDate":"2018","servesCuisine":"Kosher","image":"images/og.jpg"}
+</script>
+<script type="application/ld+json" id="faqSchema"></script>
+</head>
+<body>
+<div class="preload" id="preload" aria-hidden="true"><img src="images/logo-word.svg" alt=""><i></i></div>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="WonderFood – לעמוד הראשי"><img src="images/logo-word.svg" alt="WonderFood"></a>
+    <nav class="nav" id="nav" aria-label="ניווט ראשי">
+      <a href="#about" data-r="about">אודות</a>
+      <a href="#gallery" data-r="gallery">גלריה</a>
+      <a href="#design" data-r="menus">תפריטים</a>
+      <a href="#reviews" data-r="reviews">המלצות</a>
+      <a href="#faq" data-r="faq">שאלות נפוצות</a>
+      <a href="#contact" data-r="contact">צור קשר</a>
+      <a class="nav-phone" data-tel href="#" aria-label="חיוג לקייטרינג"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.3-2 1.6a12 12 0 0 0 6 6l1.6-2 4.3 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span data-bind="phone"></span></a>
+      <a href="#design" class="btn btn-sm nav-cta">עצבו את האירוע שלכם</a>
+      <a href="#" class="lang-btn" id="langBtn" lang="en" hreflang="en">English</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="תפריט ניווט" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home" data-view="home">
+  <div class="hero band">
+    <div class="hero-text">
+      <div class="logo-anim" id="logoAnim" aria-label="WonderFood – אירוע בטעם נפלא" role="img"></div>
+      <div class="tagline" aria-hidden="true"><i></i><span class="tag-word" data-bind="tagline"></span><i></i></div>
+      <p class="hslogan" id="slogan"></p>
+      <h1 class="hero-h sr" data-bind="heroTitle"></h1>
+      <p class="lead" data-bind="heroText"></p>
+      <div class="cta-row">
+        <a class="btn" href="#design">בואו לעצב את האירוע שלכם</a>
+        <button type="button" class="btn btn-ghost" id="dlAllMenus"><svg class="dl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>הורדת התפריטים</span></button>
+      </div>
+    </div>
+    <div class="hero-pic" aria-hidden="true">
+      <div class="arch"><img class="on" src="images/gallery/candle-table.webp" alt="" fetchpriority="high"><img src="images/gallery/round-table.webp" alt="" loading="lazy"><img src="images/gallery/salads-glasses.webp" alt="" loading="lazy"><img src="images/gallery/event-green-table.webp" alt="" loading="lazy"><img src="images/gallery/long-table-night.webp" alt="" loading="lazy"></div>
+      <div class="coin"><img src="images/gallery/asado.webp" alt=""></div>
+      <div class="seal-mini" title="כשרות"><span data-seal data-noi18n></span></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <ul class="stats" id="stats"></ul>
+  </div>
+
+
+  <section class="band">
+    <div class="sec-head"><span class="script">menu</span><h2>התפריטים שלנו</h2><p>בחרו את הקו שמתאים לאירוע שלכם.</p></div>
+    <div class="cards" id="homeCards"></div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="sec-head"><h2>איך מזמינים?</h2></div>
+    <ol class="steps">
+      <li><b>בוחרים את סוג האירוע</b><span>סגנון ההגשה ומספר האורחים.</span></li>
+      <li><b>בוחרים מנות</b></li>
+      <li><b>מקבלים סיכום</b><span>האתר בהרצה – אין לראות בסיכום זה תוקף ללא אישור מהקייטרינג.</span></li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="sec-head"><span class="script">gallery</span><h2>מהאירועים שלנו</h2></div>
+    <div class="teaser" id="teaser"></div>
+    <p class="center"><a class="btn btn-ghost" href="#gallery">לכל הגלריה</a></p>
+  </section>
+
+  <section class="band band-alt">
+    <div class="sec-head"><h2>לכל שמחה</h2></div>
+    <ul class="chips" id="eventTypes"></ul>
+  </section>
+
+  <section class="band eng-home" id="engHome" aria-labelledby="engHomeT">
+    <div class="eh-in">
+      <div class="eh-pics" aria-hidden="true"><img id="ehImg1" alt="" loading="lazy"><img id="ehImg2" alt="" loading="lazy"><svg class="eh-rings" viewBox="0 0 220 130"><circle cx="82" cy="68" r="44"/><circle cx="138" cy="68" r="44"/></svg></div>
+      <div class="eh-text">
+        <span class="script">engagement</span>
+        <h2 id="engHomeT"></h2>
+        <p id="ehLead"></p>
+        <ul class="eh-pts" id="ehPts"></ul>
+        <div class="cta-row"><a class="btn" href="#engagement">לכל הפרטים על אירוסין</a><a class="btn btn-ghost" href="#design" data-wtype-eng>לתכנון אירוסין</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dc-band" id="dateBand"><div class="datecheck" data-dc>
+      <h3>בדיקת תאריך פנוי</h3>
+      <p>השאירו תאריך ופרטים – נבדוק ונחזור אליכם בהקדם.</p>
+      <form class="dc-form" novalidate>
+        <div class="dc-grid">
+          <label>תאריך *<input name="dDate" type="date" required></label>
+          <label>סוג האירוע<input name="dType" list="evtList" value=""></label>
+          <label>אורחים (בערך)<input name="dGuests" type="number" min="1" inputmode="numeric"></label>
+          <label>שם *<input name="dName" required autocomplete="name"></label>
+          <label>טלפון *<input name="dPhone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+        </div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="dc-actions"><button type="submit" class="btn">בדקו לי את התאריך</button><span class="dc-alt">או: <a class="dc-wa" href="#" target="_blank" rel="noopener">וואטסאפ</a> · <a data-tel href="#">טלפון</a> · <a data-mail href="#">מייל</a></span></div>
+        <p class="form-err" role="alert"></p>
+      </form>
+      <div class="dc-done" hidden tabindex="-1"><b>תודה! קיבלנו את התאריך.</b><span>נבדוק את הזמינות ונחזור אליך בהקדם.</span></div>
+    </div></section>
+
+  <section class="band testi-band" id="testiBand" hidden>
+    <div class="sec-head"><span class="script">testimonials</span><h2>מה אומרים עלינו</h2><p>מכתבים והודעות שקיבלנו מלקוחות אחרי השמחה.</p></div>
+    <div class="testi-wrap">
+      <button class="t-nav t-prev" id="tPrev" aria-label="ההמלצה הקודמת">›</button>
+      <div class="testi" id="testi" tabindex="0" aria-label="המלצות לקוחות"></div>
+      <button class="t-nav t-next" id="tNext" aria-label="ההמלצה הבאה">‹</button>
+    </div>
+    <div class="t-dots" id="tDots" aria-hidden="true"></div>
+  </section>
+
+  <section class="band contact-band" id="contactBand">
+    <div class="contact-grid">
+      <div class="contact-intro">
+        <span class="script">contact</span>
+        <h2>השאירו פרטים ונחזור אליכם</h2>
+        <p>ספרו לנו על האירוע – נחזור אליכם עם הצעה מותאמת. אפשר גם להתקשר או לכתוב בוואטסאפ.</p>
+        <ul class="contact-alt">
+          <li><a data-tel href="#"><span class="ca-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.3-2 1.6a12 12 0 0 0 6 6l1.6-2 4.3 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span class="ca-t"><small>טלפון</small><b data-bind="phone"></b></span></a></li>
+          <li><a data-wa href="#" class="ca-wa"><span class="ca-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.2.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.4 10.4 0 1 1 9 4.9zm5.7-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.4-3.8-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><span class="ca-t"><small>וואטסאפ</small><b>שלחו לנו הודעה</b></span></a></li>
+          <li><a data-mail href="#"><span class="ca-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.5 6h17v12h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span class="ca-t"><small>דוא״ל</small><b data-bind="email"></b></span></a></li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <form id="contactForm" novalidate>
+          <div class="grid2">
+            <label>שם מלא *<input name="cName" required autocomplete="name"></label>
+            <label>טלפון *<input name="cPhone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+            <label>סוג האירוע<input name="cType" list="evtList" placeholder="לדוגמה: אירוסין"></label>
+            <label>תאריך משוער<input name="cDate" type="date"></label>
+            <label>מספר אורחים משוער<input name="cGuests" type="number" min="1" inputmode="numeric"></label>
+            <label>דוא״ל<input name="cEmail" type="email" autocomplete="email"></label>
+          </div>
+          <label>מה תרצו לספר לנו?<textarea name="cMsg" rows="3" placeholder="אולם, אופי האירוע, שאלות…"></textarea></label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <p class="form-note">הפרטים משמשים רק כדי לחזור אליכם בנוגע לפנייה. <a href="#privacy">מדיניות פרטיות</a></p>
+          <button type="submit" class="btn" id="cSend">שליחת הפנייה</button>
+          <p class="form-err" id="cErr" role="alert"></p>
+        </form>
+        <div class="c-done" id="cDone" hidden tabindex="-1">
+          <span class="c-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>
+          <h3>תודה! נחזור אליך בהקדם</h3>
+          <p id="cDoneTxt">הפנייה התקבלה אצלנו.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="cAgain">שליחת פנייה נוספת</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about" data-view="about" hidden>
+  <div class="band page-head"><span class="script">about</span><h1 data-bind="about.title"></h1></div>
+  <div class="band about">
+    <div class="about-text" id="aboutText"></div>
+    <figure class="about-pic"><img src="images/gallery/long-table.webp" alt="שולחן ערוך באולם" loading="lazy"></figure>
+  </div>
+  <div class="band band-alt"><div class="values" id="values"></div></div>
+  <div class="band about-seal">
+    <div class="seal-big"><span data-seal data-noi18n></span></div>
+    <p class="seal-text" data-bind="kashrut"></p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="view" id="v-gallery" data-view="gallery" hidden>
+  <div class="band page-head ph-compact"><span class="script">gallery</span><h1>גלריה</h1></div>
+  <div class="band"><div class="gfilter" id="gfilter" role="tablist" aria-label="סינון גלריה"></div><div class="masonry" id="masonry"></div></div>
+</section>
+
+<!-- ============ MENUS ============ -->
+<section class="view" id="v-menus" data-view="menus" hidden>
+  <div class="band page-head ph-compact"><span class="script">menu</span><h1>בחירת תפריט</h1>
+    <a class="eng-note" href="#engagement" data-goto="eng-options"><i aria-hidden="true">✦</i><span>מתכננים אירוסין? ריכזנו עבורכם הצעה מיוחדת</span><b class="arr" aria-hidden="true">←</b></a></div>
+  <div id="planBarMenus" hidden></div>
+  <div class="band menus-band"><div class="cards cards-lg" id="menuCards"></div></div>
+</section>
+
+<!-- ============ MENU BUILDER ============ -->
+<section class="view" id="v-menu" data-view="menu" hidden>
+  <div class="band page-head menu-head" id="menuHead"></div>
+  <div class="band builder">
+    <aside class="side" id="side" aria-label="התקדמות"></aside>
+    <div class="sheet-wrap"><div class="tools"><button type="button" class="tool" id="onlySel" aria-pressed="false">הצגת הבחירות שלי בלבד</button><button type="button" class="tool" id="shareSel">שיתוף הבחירה</button><button type="button" class="tool" id="printMenu">תפריט מלא להדפסה (PDF)</button><button type="button" class="tool tool-warn" id="resetSel">איפוס בחירות</button></div><label class="search"><span class="sr">חיפוש מנה</span><input type="search" id="dishSearch" placeholder="חיפוש מנה בתפריט…" autocomplete="off"></label><p class="hint" id="searchEmpty" hidden>לא נמצאו מנות בשם הזה.</p><div class="sheet" id="sheet"></div></div>
+  </div>
+  <div class="dock" id="dock">
+    <div class="dock-in">
+      <div class="dock-prog"><div class="bar"><i id="dockBar"></i></div><span id="dockTxt"></span></div>
+      <div class="dock-tools">
+        <button type="button" class="dtool" data-dock="only" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span>הבחירות שלי</span></button>
+        <button type="button" class="dtool" data-dock="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>שיתוף</span></button>
+        <button type="button" class="dtool dtool-warn" data-dock="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span>איפוס</span></button>
+      </div>
+      <div class="dock-est" id="dockEst" aria-live="polite"></div>
+      <button class="btn" id="toDetails">סיימתי לבחור ✓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section class="view" id="v-review" data-view="review" hidden>
+  <div class="band page-head ph-tight" id="reviewHead"></div>
+  <div class="band rv-wrap">
+    <div class="rv-list" id="reviewList"></div>
+    <p class="form-err" id="rvMissMsg" hidden>נשאר להשלים כמה קטגוריות – לחצו על "נשאר לבחור" כדי לחזור אליהן.</p>
+    <div class="form-actions rv-actions">
+      <button type="button" class="btn btn-ghost" id="rvEdit">חזרה לעריכת המנות</button>
+      <button type="button" class="btn" id="rvNext">המשך למילוי פרטים ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER DETAILS ============ -->
+<section class="view" id="v-order" data-view="order" hidden>
+  <div class="band page-head ph-tight"><span class="script">details</span><h1>פרטי האירוע</h1><p id="orderSub"></p></div>
+  <form class="band form" id="orderForm" novalidate>
+    <fieldset>
+      <legend>פרטי המזמין</legend>
+      <div class="grid2">
+        <label>שם המזמין *<input name="name" required autocomplete="name"></label>
+        <label>טלפון נייד *<input name="phone" type="tel" required inputmode="tel" autocomplete="tel"></label>
+        <label>נייד נוסף<input name="phone2" type="tel" inputmode="tel"></label>
+        <label>דוא״ל – יישלח אליו עותק של ההזמנה<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label class="chk wa-ok"><input type="checkbox" name="waOk"><span>אפשר ליצור איתי קשר גם בוואטסאפ</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>האירוע</legend>
+      <div class="grid2">
+        <label>סוג האירוע<input name="eventType" list="evtList" placeholder="לדוגמה: אירוסין"></label>
+        <label>תאריך האירוע *<input name="date" type="date" required id="fDate"></label>
+        <label>יום בשבוע<input name="weekday" readonly tabindex="-1"></label>
+        <label>שעת התחלת האירוע<input name="time" type="time"></label>
+        <label>אולם<input name="hall"></label>
+        <label>טלפון בעל האולם<input name="hallPhone" type="tel" inputmode="tel"></label>
+        <label class="span2">כתובת האולם (מדויקת לוויז)<input name="address"></label>
+      </div>
+      <datalist id="evtList"></datalist>
+    </fieldset>
+    <fieldset>
+      <legend>מנות ומחיר</legend>
+      <div id="priceOpts" class="radios"></div>
+      <div class="grid2">
+        <label>מספר מנות סעודה *<input name="portions" type="number" min="1" inputmode="numeric" required></label>
+        <label id="barWrap">מספר מנות בר<input name="barPortions" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <div id="kidsBox"></div>
+      <p class="hint" id="minHint"></p>
+    </fieldset>
+    <fieldset>
+      <legend>עיצוב ותוספות</legend>
+      <div class="grid2">
+        <label>צבע מפות<input name="clothColor" placeholder="לדוגמה: שמנת"></label>
+        <label>צבע מפיונים<input name="napkinColor" placeholder="לדוגמה: ירוק זית"></label>
+      </div>
+      <div id="extras" class="extras"></div>
+      <label>בקשות מיוחדות / הערות<textarea name="notes" rows="3"></textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>לידיעתכם</legend>
+      <details class="terms"><summary>קראו את הכללים והתקנון</summary><ol id="termsList"></ol></details>
+      <label class="check"><input type="checkbox" name="agree" required> <span>עברתי על הכללים והתקנון ואני מאשר/ת אותם *</span></label>
+      <label>חתימה (שם מלא)<input name="signature"></label>
+      <p class="form-note">הפרטים משמשים רק לטיפול בהזמנה ובאירוע, ולא יועברו לאחרים לצורכי שיווק. <a href="#privacy">מדיניות פרטיות</a></p>
+    </fieldset>
+    <div class="est" id="est"></div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-ghost" id="backToMenu">חזרה לבחירה שלכם</button>
+      <button type="submit" class="btn">אישור ושליחה</button>
+    </div>
+    <p class="form-err" id="formErr" role="alert"></p>
+  </form>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="view" id="v-summary" data-view="summary" hidden>
+  <div class="band page-head"><span class="script">summary</span><h1>סיכום ההזמנה</h1></div>
+  <div class="band sum-wrap">
+    <div class="sum-actions">
+      <div class="send-status" id="sendStatus" role="status"></div>
+      <button class="btn btn-wa" id="waPdf" type="button" hidden>שליחה ידנית בוואטסאפ</button>
+      <button class="btn" id="dlPdf">הורדת עותק PDF</button>
+      <a class="btn btn-ghost" id="mailSum" href="#" hidden>שליחה במייל</a>
+      <button class="btn btn-ghost" id="editOrder">עריכת פרטים</button>
+    </div>
+    <div class="sum-main">
+    <section class="next" id="nextSteps">
+      <h2>תודה! ההזמנה בדרך אלינו</h2>
+      <ol class="next-list">
+        <li class="done"><b>ההזמנה התקבלה</b><span>הסיכום נשמר כ-PDF ונשלח אלינו.</span></li>
+        <li class="note-run"><b>לתשומת לבכם</b><span>האתר בהרצה – אין לראות בסיכום זה תוקף ללא אישור מהקייטרינג.</span></li>
+        <li><b>נחזור אליכם בהקדם</b><span>לשיחה קצרה על התפריט, הכמויות והמחיר.</span></li>
+        <li><b>סגירת התפריט</b><span>עד שבוע וחצי לפני האירוע, בפעם אחת – עם כל הפרטים.</span></li>
+        <li><b>יום השמחה</b><span>אנחנו מגיעים, עורכים ומגישים. אתם נהנים.</span></li>
+      </ol>
+      <a class="next-link" href="#checklist">בינתיים: מה בודקים ומה מביאים לאולם ←</a>
+    </section>
+    <div class="paper-scroll" id="paperScroll"><div class="pages" id="paper"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN WIZARD ============ -->
+<section class="view" id="v-design" data-view="design" hidden>
+  <div class="band page-head ph-compact"><span class="script">your event</span><h1>בואו לעצב את האירוע שלכם</h1><p>כמה שאלות קצרות, ואז בוחרים תפריט ומנות.</p></div>
+  <div class="band wiz">
+    <ol class="wiz-steps" id="wizSteps" aria-hidden="true"><li>סוג האירוע</li><li>סגנון הגשה</li><li>מוזמנים</li><li>בחירת תפריט</li></ol>
+    <button type="button" class="back-tab wiz-back" id="wizBack" aria-label="חזרה לשלב הקודם"><span class="bt-ic" aria-hidden="true">→</span><span class="bt-tx">חזרה</span></button>
+    <div class="wiz-card" id="wizCard" tabindex="-1"></div>
+    <div class="wiz-nav"><span id="wizHint"></span></div>
+  </div>
+</section>
+
+<!-- ============ ENGAGEMENT ============ -->
+<section class="view eng" id="v-engagement" data-view="engagement" hidden>
+  <div class="eng-hero">
+    <svg class="rings" viewBox="0 0 220 130" aria-hidden="true"><circle cx="82" cy="68" r="44"/><circle cx="138" cy="68" r="44"/><path class="gem" d="M120 14l8-9h10l8 9-13 14z"/></svg>
+    <span class="script">engagement</span>
+    <h1 id="engTitle"></h1>
+    <p class="lead" id="engLead"></p>
+    <div class="cta-row"><a class="btn" href="#eng-options">לבחירת תפריט אירוסין</a><a class="btn btn-ghost" href="#eng-date">בדיקת תאריך פנוי</a></div>
+  </div>
+  <div class="band eng-strip" id="engImgs"></div>
+  <div class="band"><div class="eng-points" id="engPoints"></div></div>
+  <div class="band band-alt" id="eng-options"><div class="sec-head"><h2>שלוש דרכים לחגוג</h2><p>כל קו תפריט מתאים לאירוסין – בחרו לפי גודל האירוע והאווירה.</p></div><div class="eng-opts" id="engOpts"></div></div>
+  <div class="band eng-quote" id="engQuote"></div>
+  <div class="band" id="eng-date"><div class="datecheck" data-dc>
+      <h3>בדיקת תאריך פנוי</h3>
+      <p>השאירו תאריך ופרטים – נבדוק ונחזור אליכם בהקדם.</p>
+      <form class="dc-form" novalidate>
+        <div class="dc-grid">
+          <label>תאריך *<input name="dDate" type="date" required></label>
+          <label>סוג האירוע<input name="dType" list="evtList" value="אירוסין"></label>
+          <label>אורחים (בערך)<input name="dGuests" type="number" min="1" inputmode="numeric"></label>
+          <label>שם *<input name="dName" required autocomplete="name"></label>
+          <label>טלפון *<input name="dPhone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+        </div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="dc-actions"><button type="submit" class="btn">בדקו לי את התאריך</button><span class="dc-alt">או: <a class="dc-wa" href="#" target="_blank" rel="noopener">וואטסאפ</a> · <a data-tel href="#">טלפון</a> · <a data-mail href="#">מייל</a></span></div>
+        <p class="form-err" role="alert"></p>
+      </form>
+      <div class="dc-done" hidden tabindex="-1"><b>תודה! קיבלנו את התאריך.</b><span>נבדוק את הזמינות ונחזור אליך בהקדם.</span></div>
+    </div></div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="view" id="v-checklist" data-view="checklist" hidden>
+  <div class="band page-head"><span class="script">checklist</span><h1>מה בודקים ומה מביאים לאולם</h1><p>רשימה קצרה שתעזור שהכול יהיה מוכן ביום השמחה. הסימונים נשמרים אצלכם.</p></div>
+  <div class="band cl-wrap">
+    <div class="cl-progress"><div class="bar"><i id="clBar"></i></div><span id="clTxt"></span></div>
+    <div id="clList"></div>
+    <div class="cl-actions"><a class="btn btn-wa" id="clShare" href="#" target="_blank" rel="noopener">שליחת הרשימה בוואטסאפ</a><button class="btn btn-ghost" type="button" id="clReset">ניקוי הסימונים</button></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="view" id="v-faq" data-view="faq" hidden>
+  <div class="band page-head"><span class="script">questions</span><h1>שאלות נפוצות</h1><p>כל מה שכדאי לדעת לפני שסוגרים קייטרינג. לא מצאתם תשובה? <a data-wa href="#">כתבו לנו בוואטסאפ</a>.</p></div>
+  <div class="band faq" id="faqList"></div>
+</section>
+
+<!-- ============ ACCESSIBILITY ============ -->
+<!-- ============ PRIVACY ============ -->
+<section class="view" id="v-privacy" data-view="privacy" hidden>
+  <div class="band page-head"><span class="script">privacy</span><h1>מדיניות פרטיות</h1></div>
+  <div class="band legal pv-he" data-noi18n>
+    <p class="pv-upd">עודכן: נובמבר 2026</p>
+    <p>WonderFood (וונדרפוד), בבעלות ר. וונדר, מכבדת את פרטיותכם. בעמוד הזה מוסבר איזה מידע נאסף באתר, למה הוא משמש, מי רואה אותו ומה הזכויות שלכם.</p>
+    <h2>מי אחראי על המידע</h2>
+    <p>WonderFood – ר. וונדר, ירושלים והסביבה. טלפון <a href="tel:0548410444">054-841-0444</a>, דוא״ל <a href="mailto:r0548410444@gmail.com">r0548410444@gmail.com</a>.</p>
+    <h2>איזה מידע נאסף</h2>
+    <ul>
+      <li><b>בטופס ההזמנה:</b> שם, טלפונים, דוא״ל, פרטי האירוע (סוג, תאריך ושעה, מספר מנות, אולם וכתובת, צבעי מפות), המנות שבחרתם, הערות וחתימה.</li>
+      <li><b>בטופס יצירת הקשר:</b> שם, טלפון, דוא״ל, סוג ומועד האירוע, מספר אורחים והודעה.</li>
+      <li>אין חובה חוקית למסור את המידע, אבל בלי הפרטים המסומנים בכוכבית לא נוכל לטפל בהזמנה או בפנייה.</li>
+    </ul>
+    <h2>למה אנחנו משתמשים במידע</h2>
+    <ul>
+      <li>כדי לטפל בהזמנה או בפנייה, לחזור אליכם, לתאם את האירוע ולשלוח לכם עותק של ההזמנה.</li>
+      <li>לא נשתמש במידע לדיוור או לפרסום בלי הסכמה מפורשת שלכם, ולא נמכור או נעביר אותו לאחרים לצורכי שיווק.</li>
+    </ul>
+    <h2>איך המידע מגיע אלינו ומי עוד רואה אותו</h2>
+    <ul>
+      <li>ההזמנה והפנייה נשלחות אלינו במייל באמצעות שירות FormSubmit, ונשמרות בתיבת הדוא״ל שלנו (Gmail של Google). עותק גיבוי נשמר אצל ספק האחסון של האתר (Cloudflare), כדי ששום הזמנה לא תאבד. הודעה על הזמנה חדשה נשלחת גם לוואטסאפ שלנו באמצעות שירות GREEN-API.</li>
+      <li>אם מילאתם כתובת דוא״ל, נשלח אליה עותק של ההזמנה.</li>
+      <li>השירותים האלה מעבירים את המידע עבורנו, וחלקם פועלים בשרתים מחוץ לישראל.</li>
+      <li>לא נמסור מידע לגורם אחר, אלא אם החוק מחייב זאת.</li>
+    </ul>
+    <h2>מידע שנשמר במכשיר שלכם</h2>
+    <ul>
+      <li>כדי שהאתר יעבוד, נשמרים בדפדפן שלכם בלבד: התפריט והמנות שבחרתם (כדי שתוכלו להמשיך מאיפה שעצרתם), שפת האתר והגדרות הנגישות. המידע הזה לא נשלח אלינו, ואפשר למחוק אותו בכל רגע בכפתור "איפוס בחירות" או בהגדרות הדפדפן.</li>
+      <li>האתר לא משתמש בעוגיות (Cookies) של פרסום או מעקב. אם נוסיף בעתיד כלי מדידה או פרסום, נבקש את הסכמתכם לפני שיופעלו.</li>
+    </ul>
+    <h2>כמה זמן נשמר המידע</h2>
+    <p>פרטי ההזמנה נשמרים כל עוד הם נדרשים לטיפול באירוע, ואחר כך רק לתקופה שהחוק מחייב (למשל לצורכי הנהלת חשבונות). פניות שלא הפכו להזמנה לא נשמרות יותר מהנדרש.</p>
+    <h2>אבטחת המידע</h2>
+    <p>המידע נשמר בתיבת דוא״ל מאובטחת עם גישה מוגבלת, ואנחנו נוקטים אמצעים סבירים כדי להגן עליו. אין שיטה מוגנת לחלוטין, ולכן אל תכתבו בטפסים מידע רגיש שאינו נדרש, כמו פרטי אשראי.</p>
+    <h2>הזכויות שלכם</h2>
+    <p>לפי חוק הגנת הפרטיות, אפשר לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. פנו אלינו בטלפון או בדוא״ל, ונטפל בבקשה בהקדם ובתוך הזמן שקובע החוק.</p>
+    <h2>שינויים במדיניות</h2>
+    <p>אם נעדכן את המדיניות, הנוסח המעודכן יופיע בעמוד הזה עם תאריך העדכון.</p>
+  </div>
+  <div class="band legal pv-en" data-noi18n dir="ltr">
+    <p class="pv-upd">Updated: November 2026</p>
+    <p>WonderFood, owned by R. Wonder, respects your privacy. This page explains what information the site collects, what it is used for, who sees it and what your rights are.</p>
+    <h2>Who is responsible for the information</h2>
+    <p>WonderFood – R. Wonder, Jerusalem area. Phone <a href="tel:0548410444">054-841-0444</a>, email <a href="mailto:r0548410444@gmail.com">r0548410444@gmail.com</a>.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><b>Order form:</b> name, phone numbers, email, event details (type, date and time, number of guests, hall and address, tablecloth colours), the dishes you chose, notes and signature.</li>
+      <li><b>Contact form:</b> name, phone, email, event type and date, number of guests and your message.</li>
+      <li>You are not legally required to give this information, but without the fields marked with an asterisk we cannot handle your order or enquiry.</li>
+    </ul>
+    <h2>What we use it for</h2>
+    <ul>
+      <li>To handle your order or enquiry, get back to you, coordinate the event and send you a copy of the order.</li>
+      <li>We will not use it for mailings or advertising without your explicit consent, and we will not sell or pass it on to others for marketing.</li>
+    </ul>
+    <h2>How it reaches us and who else sees it</h2>
+    <ul>
+      <li>Orders and enquiries are emailed to us through the FormSubmit service and kept in our mailbox (Google's Gmail). A backup copy is kept by the site's hosting provider (Cloudflare), so no order is lost. A notice of a new order is also sent to our WhatsApp through the GREEN-API service.</li>
+      <li>If you entered an email address, a copy of the order is sent to it.</li>
+      <li>These services pass the information on for us, and some of them run on servers outside Israel.</li>
+      <li>We will not give the information to anyone else unless the law requires it.</li>
+    </ul>
+    <h2>Information kept on your device</h2>
+    <ul>
+      <li>For the site to work, your browser alone keeps the menu and dishes you chose (so you can continue where you left off), the site language and your accessibility settings. This is not sent to us, and you can delete it at any time with the "Reset choices" button or in your browser settings.</li>
+      <li>The site does not use advertising or tracking cookies. If we add measurement or advertising tools in the future, we will ask for your consent before they run.</li>
+    </ul>
+    <h2>How long we keep it</h2>
+    <p>Order details are kept as long as they are needed for the event, and afterwards only for the period the law requires (for example for bookkeeping). Enquiries that did not become an order are not kept longer than necessary.</p>
+    <h2>Security</h2>
+    <p>The information is kept in a secured mailbox with limited access, and we take reasonable measures to protect it. No method is completely secure, so please do not write sensitive information that is not needed, such as card details, in the forms.</p>
+    <h2>Your rights</h2>
+    <p>Under the Israeli Privacy Protection Law you may ask to see the information kept about you, to correct it or to delete it. Contact us by phone or email and we will handle your request promptly and within the time the law sets.</p>
+    <h2>Changes</h2>
+    <p>If we update this policy, the updated version will appear on this page with its date.</p>
+  </div>
+</section>
+
+<section class="view" id="v-accessibility" data-view="accessibility" hidden>
+  <div class="band page-head"><span class="script">accessibility</span><h1>הצהרת נגישות</h1></div>
+  <div class="band legal">
+    <p>אנו ב-WonderFood רואים חשיבות רבה במתן שירות שוויוני לכלל הלקוחות, ופועלים כדי שהאתר יהיה נוח ונגיש גם לאנשים עם מוגבלות. האתר נבנה בהתאם להמלצות התקן הישראלי ת"י 5568 להנגשת תכנים באינטרנט ולהנחיות WCAG 2.0 ברמה AA, ככל שהדבר אפשרי.</p>
+    <h2>מה עשינו באתר</h2>
+    <ul>
+      <li>ניווט מלא באמצעות המקלדת, עם סימון ברור של הרכיב שבפוקוס, וקישור "דילוג לתוכן" בראש הדף.</li>
+      <li>מבנה כותרות היררכי, תוויות לכל שדות הטופס והודעות שגיאה ברורות.</li>
+      <li>טקסט חלופי לתמונות, וניגודיות צבעים מספקת בין טקסט לרקע.</li>
+      <li>התאמה מלאה לטלפונים ולמסכים בכל גודל, בכיוון כתיבה מימין לשמאל.</li>
+      <li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+      <li>תפריט נגישות (הכפתור בצד המסך): הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
+    </ul>
+    <h2>הסתייגות</h2>
+    <p>למרות מאמצינו, ייתכן שחלקים מסוימים באתר עדיין אינם נגישים במלואם – למשל קובץ ה-PDF של סיכום ההזמנה, שנוצר כתמונה של הדף. אם נתקלתם בקושי, נשמח לשלוח לכם את פרטי ההזמנה בכל דרך שנוחה לכם.</p>
+    <h2>הנגשה פיזית</h2>
+    <p>לעסק אין קבלת קהל. השירות ניתן באולם או במקום שבחרו בעלי האירוע.</p>
+    <h2>פנייה בנושא נגישות</h2>
+    <p>רכז/ת הנגישות: <span data-bind="owner"></span> · טלפון: <a data-tel href="#"><span data-bind="phone"></span></a> · דוא"ל: <a data-mail href="#"><span data-bind="email"></span></a>. נשתדל לענות לכל פנייה תוך 5 ימי עבודה.</p>
+    <p class="muted">ההצהרה עודכנה לאחרונה: <span id="a11yDate"></span>.</p>
+  </div>
+</section>
+
+</main>
+<a class="back-tab" id="backTab" href="#" hidden aria-label="חזרה לעמוד הקודם"><span class="bt-ic" aria-hidden="true">→</span><span class="bt-tx">חזרה</span></a>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="images/logo-word.svg" alt="WonderFood">
+      <img class="foot-tag" src="images/logo-tag.svg" alt="אירוע בטעם נפלא">
+      <p class="foot-slogan" id="footSlogan"></p>
+    </div>
+    <div class="foot-contact">
+      <h3>צרו קשר</h3>
+      <p><a data-tel href="#">טלפון: <span data-bind="phone"></span></a></p>
+      <p><a data-wa href="#">וואטסאפ: <span data-bind="phone"></span></a></p>
+      <p><a data-mail href="#"><span data-bind="email"></span></a></p>
+      <p data-bind="area"></p>
+    </div>
+    <div class="foot-seal">
+      <svg class="seal-ring" viewBox="0 0 220 220" aria-hidden="true">
+        <defs><path id="arcTop" d="M24,110 A86,86 0 0 1 196,110"/><path id="arcBot" d="M12,110 A98,98 0 0 0 208,110"/></defs>
+        <circle cx="110" cy="110" r="106" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="110" cy="110" r="72" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <text text-anchor="middle"><textPath href="#arcTop" startOffset="50%" id="ringText"></textPath></text>
+        <text text-anchor="middle" class="bot"><textPath href="#arcBot" startOffset="50%">✦ WonderFood · אירוע בטעם נפלא ✦</textPath></text>
+      </svg>
+      <div class="seal-core"><span data-seal data-noi18n></span></div>
+      <p class="sr" data-bind="kashrut"></p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="yr"></span> WonderFood · ר. וונדר · כל הזכויות שמורות</span>
+    <nav class="foot-links" aria-label="קישורים נוספים"><a href="#engagement">אירוסין</a><a href="#checklist">רשימת הכנות לאולם</a><a href="#faq">שאלות נפוצות</a><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a><a href="admin/" class="admin-link" id="adminLink">כניסת מנהל</a></nav>
+  </div>
+</footer>
+
+<div class="rmodal" id="rModal" role="dialog" aria-modal="true" aria-labelledby="rmT" hidden>
+  <div class="rm-card">
+    <span class="rm-ic" aria-hidden="true">✦</span>
+    <h2 id="rmT">עזבתם באמצע בחירת תפריט</h2>
+    <p id="rmTxt"></p>
+    <div class="rm-btns"><a class="btn" id="rmGo" href="#">כן, להמשיך מאיפה שעצרתי</a><button type="button" class="btn btn-ghost" id="rmNo">לא, להתחיל מחדש</button></div>
+  </div>
+</div>
+<div class="resume" id="resume" hidden><span id="resumeTxt"></span><a class="btn btn-sm" id="resumeGo" href="#">להמשך</a><button type="button" class="resume-x" id="resumeX" aria-label="סגירה">×</button></div>
+
+<nav class="mbar" aria-label="פעולות מהירות">
+  <a data-tel href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.3-2 1.6a12 12 0 0 0 6 6l1.6-2 4.3 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>חיוג</a>
+  <a data-wa href="#" class="mb-wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.2.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.1 16 26.1Z"/></svg>וואטסאפ</a>
+  <a href="#design" class="mb-main">בחירת תפריט</a>
+</nav>
+
+<div class="float" aria-label="יצירת קשר מהיר">
+  <a class="fab fab-form" href="#contact" data-form-go aria-label="שליחת פנייה מהאתר"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5.5h16v10H9.5L5 19.5v-4H4z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></svg><span class="fab-tip">שליחת פנייה</span></a>
+  <a class="fab fab-tel" id="fabTel" data-tel href="#" aria-label="חיוג: 054-841-0444"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.3-2 1.6a12 12 0 0 0 6 6l1.6-2 4.3 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></a>
+  <a class="fab fab-wa" data-wa href="#" aria-label="וואטסאפ"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.2.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.1 16 26.1Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4Z"/></svg></a>
+  <a class="fab fab-mail" data-mail href="#" aria-label="דואר אלקטרוני"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3.5 6.5h17v11h-17zM3.8 7l8.2 6.2L20.2 7"/></svg></a>
+</div>
+
+<button class="a11y-btn" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2" fill="currentColor"/><path d="M4.5 8.2 12 9.6l7.5-1.4M12 9.6v4.6m0 0-3.2 6.6M12 14.2l3.2 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" hidden role="dialog" aria-label="אפשרויות נגישות">
+  <h3>נגישות</h3>
+  <div class="a11y-size"><span>גודל טקסט</span><button type="button" data-a11y="smaller" aria-label="הקטנת טקסט">א-</button><button type="button" data-a11y="bigger" aria-label="הגדלת טקסט">א+</button></div>
+  <button type="button" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+  <button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+  <button type="button" data-a11y="readable" aria-pressed="false">גופן קריא</button>
+  <button type="button" data-a11y="still" aria-pressed="false">עצירת אנימציות</button>
+  <button type="button" data-a11y="reset" class="a11y-reset">איפוס</button>
+  <a href="#accessibility" class="a11y-link">הצהרת נגישות</a>
+</div>
+
+<div class="modal" id="dishModal" hidden role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+  <div class="modal-card">
+    <button class="x" data-close aria-label="סגירה">×</button>
+    <div class="dm-pic" id="dmPic"></div>
+    <div class="dm-body">
+      <span class="dm-sec" id="dmSec"></span>
+      <h3 id="dmTitle"></h3>
+      <p id="dmDesc"></p>
+      <div class="dm-actions">
+        <button class="btn btn-ghost btn-sm" id="dmPrev" aria-label="המנה הקודמת">›</button>
+        <button class="btn" id="dmToggle"></button>
+        <button class="btn btn-ghost btn-sm" id="dmNext" aria-label="המנה הבאה">‹</button>
+      </div>
+      <p class="dm-msg" id="dmMsg" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="תצוגת תמונה">
+  <button class="x" data-close aria-label="סגירה">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="הקודמת">›</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="הבאה">‹</button>
+</div>
+
+<div class="phone-pop" id="phonePop" hidden role="dialog" aria-label="מספר הטלפון"><span>חייגו אלינו</span><a data-tel href="#" class="pp-num"><span data-bind="phone"></span></a><button type="button" class="btn btn-sm btn-ghost" id="copyPhone">העתקת המספר</button></div>
+
+<div class="print-box" id="printBox" aria-hidden="true"></div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</div>
+<script src="vendor/html-to-image.js?v=20261203a" defer></script>
+<script src="vendor/jspdf.umd.min.js?v=20261203a" defer></script>
+<script src="js/i18n.js?v=20261203a" defer></script>
+<script src="js/imgprep.js?v=20261203a" defer></script>
+<script src="js/editor.js?v=20261203a" defer></script>
+<script src="js/photos.js?v=20261203a" defer></script>
+<script src="js/app.js?v=20261203a" defer></script>
+<script src="js/notes.js?v=20261203a" defer></script>
+</body>
+</html>
