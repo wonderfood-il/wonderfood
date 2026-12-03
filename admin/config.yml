@@ -1,0 +1,236 @@
+# WonderFood – admin panel (Decap CMS)
+# The repository and sign-in are set by admin/index.html from the site settings (GITHUB_REPO etc. in Cloudflare).
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: main
+  base_url: /
+  auth_endpoint: api/auth
+  commit_messages:
+    update: "עדכון {{collection}} – {{slug}}"
+
+locale: he
+site_url: /
+display_url: /
+media_folder: images/uploads
+public_folder: images/uploads
+
+collections:
+  - name: content
+    label: תוכן האתר
+    editor: { preview: false }
+    files:
+      # ---------------- general settings ----------------
+      - name: site
+        label: פרטי העסק ועמוד אודות
+        file: data/site.json
+        fields:
+          - { label: שם העסק (לועזית), name: name, widget: string }
+          - { label: שם העסק (עברית), name: nameHe, widget: string }
+          - { label: סלוגן, name: tagline, widget: string }
+          - { label: כותרת ראשית, name: heroTitle, widget: string }
+          - { label: טקסט פתיחה, name: heroText, widget: text }
+          - { label: "סלוגן (כל שורה בנפרד)", name: slogan, widget: list, field: { label: שורה, name: s, widget: string } }
+          - { label: "תאריך עדכון הצהרת הנגישות", name: a11yUpdated, widget: string, required: false }
+          - { label: שם בעל העסק, name: owner, widget: string }
+          - { label: טלפון לתצוגה, name: phone, widget: string }
+          - { label: "וואטסאפ (בפורמט 9725XXXXXXXX)", name: whatsapp, widget: string }
+          - { label: דוא״ל, name: email, widget: string }
+          - { label: אזור שירות, name: area, widget: string }
+          - { label: שנת הקמה, name: foundedYear, widget: number }
+          - { label: נוסח הכשרות, name: kashrut, widget: string }
+          - label: עמוד אודות
+            name: about
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - { label: פסקאות, name: paragraphs, widget: list, field: { label: פסקה, name: p, widget: text } }
+              - label: ערכים
+                name: values
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: כותרת, name: title, widget: string }
+                  - { label: טקסט, name: text, widget: text }
+              - label: מספרים בולטים
+                name: stats
+                widget: list
+                summary: "{{fields.value}} – {{fields.label}}"
+                fields:
+                  - { label: "ערך ({years} = שנות ניסיון, {dishes} = מספר מנות)", name: value, widget: string }
+                  - { label: תיאור, name: label, widget: string }
+                  - { label: שורה קטנה, name: sub, widget: string, required: false }
+                  - { label: סמל, name: icon, widget: select, options: [calendar, heart, dish, seal] }
+          - { label: סוגי אירועים, name: eventTypes, widget: list, field: { label: סוג, name: t, widget: string } }
+          - label: המלצות לקוחות (יוצגו בעמוד הראשי רק אם קיימות)
+            name: testimonials
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: כותרת קצרה, name: title, widget: string, required: false }
+              - { label: המלצה, name: text, widget: text }
+              - { label: "חתימה (למשל: משפחת כ.)", name: name, widget: string }
+          - label: "מדידה (Google Analytics / פיקסל מטא)"
+            name: analytics
+            widget: object
+            fields:
+              - { label: "Google Analytics – מזהה (G-XXXXXXX)", name: gaId, widget: string, required: false }
+              - { label: "Meta Pixel – מזהה", name: metaPixelId, widget: string, required: false }
+          - label: עמוד אירוסין
+            name: engagement
+            widget: object
+            fields:
+              - { label: כותרת, name: title, widget: string }
+              - { label: פתיח, name: lead, widget: text }
+              - label: נקודות
+                name: points
+                widget: list
+                summary: "{{fields.title}}"
+                fields: [ { label: כותרת, name: title, widget: string }, { label: טקסט, name: text, widget: text } ]
+              - label: אפשרויות תפריט
+                name: options
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "מזהה תפריט (reception / standard / premium / shabbat)", name: menu, widget: string }
+                  - { label: כותרת, name: title, widget: string }
+                  - { label: מתאים ל..., name: fit, widget: string }
+                  - { label: טקסט, name: text, widget: text }
+              - { label: תמונות, name: images, widget: list, field: { label: תמונה, name: i, widget: image } }
+              - { label: "המלצה להצגה (שם החתימה בדיוק)", name: testimonial, widget: string, required: false }
+          - label: "רשימת 'מה מביאים לאולם'"
+            name: checklist
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { label: קבוצה, name: group, widget: string }
+              - { label: פריטים, name: items, widget: list, field: { label: פריט, name: t, widget: string } }
+          - label: שאלות נפוצות
+            name: faq
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { label: שאלה, name: q, widget: string }
+              - { label: תשובה, name: a, widget: text }
+          - label: מאפים ותוספות להזמנה
+            name: orderExtras
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: שם, name: name, widget: string }
+              - { label: "מחיר (ריק = בתיאום)", name: price, widget: number, required: false }
+              - { label: "רק בתפריטים (מזהי תפריט, ריק = בכולם)", name: menus, widget: list, required: false, field: { label: מזהה, name: m, widget: string } }
+          - { label: כתובת שליחת הזמנות (FormSubmit), name: formEndpoint, widget: string }
+
+      # ---------------- gallery ----------------
+      - name: gallery
+        label: גלריית תמונות
+        file: data/gallery.json
+        fields:
+          - label: תמונות
+            name: images
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: תמונה, name: src, widget: image }
+              - { label: כיתוב, name: caption, widget: string }
+              - { label: קטגוריה, name: cat, widget: select, options: [ { label: "אירועים ועריכה", value: events }, { label: "מנות", value: dishes }, { label: "מאחורי הקלעים", value: team } ] }
+          - label: קטגוריות
+            name: categories
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: מזהה, name: id, widget: string }
+              - { label: שם, name: label, widget: string }
+
+      # ---------------- menus ----------------
+      - name: menus
+        label: תפריטים ומנות
+        file: data/menus.json
+        fields:
+          - label: תפריטים (הסדר כאן = הסדר באתר)
+            name: menus
+            widget: list
+            summary: "{{fields.title}}"
+            collapsed: true
+            fields:
+              - { label: "מזהה (באנגלית, ללא רווחים)", name: id, widget: string }
+              - { label: שם התפריט, name: title, widget: string }
+              - { label: כותרת לועזית, name: en, widget: string }
+              - { label: תיאור קצר, name: blurb, widget: text }
+              - { label: תמונת כרטיס, name: cover, widget: image }
+              - { label: מה כלול, name: includes, widget: list, field: { label: פריט, name: i, widget: string } }
+              - { label: מינימום מנות, name: minPortions, widget: number, value_type: int, required: false }
+              - { label: שורות מחירון לתצוגה, name: priceLines, widget: list, field: { label: שורה, name: l, widget: string } }
+              - label: תמחור (למחשבון)
+                name: pricing
+                widget: object
+                fields:
+                  - { label: שיטה, name: mode, widget: select, options: [ { label: "לפי מסלולים", value: options }, { label: "לפי כמות סועדים", value: tiers } ] }
+                  - label: מסלולים
+                    name: options
+                    widget: list
+                    required: false
+                    summary: "{{fields.label}} – {{fields.price}}"
+                    fields:
+                      - { label: מזהה, name: id, widget: string }
+                      - { label: שם, name: label, widget: string }
+                      - { label: מחיר למנה, name: price, widget: number }
+                  - label: מדרגות כמות
+                    name: tiers
+                    widget: list
+                    required: false
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: מינימום סועדים, name: min, widget: number }
+                      - { label: מחיר למנה, name: price, widget: number }
+                      - { label: תיאור, name: label, widget: string }
+                  - label: שדרוג אופציונלי
+                    name: upgrade
+                    widget: object
+                    required: false
+                    fields:
+                      - { label: שם, name: label, widget: string, required: false }
+                      - { label: מחיר למנה, name: price, widget: number, required: false }
+              - label: מנות ילדים
+                name: kids
+                widget: object
+                required: false
+                fields:
+                  - { label: מינימום, name: min, widget: number, required: false }
+                  - { label: מה כלול, name: text, widget: text, required: false }
+                  - label: אפשרויות
+                    name: options
+                    widget: list
+                    required: false
+                    fields:
+                      - { label: שם, name: label, widget: string }
+                      - { label: מחיר, name: price, widget: number }
+              - label: קטגוריות ומנות
+                name: sections
+                widget: list
+                collapsed: true
+                summary: "{{fields.group}} {{fields.title}}"
+                fields:
+                  - { label: "מזהה (באנגלית)", name: id, widget: string }
+                  - { label: שם הקטגוריה, name: title, widget: string }
+                  - { label: "שייכות לקבוצה (למשל: ליל שבת)", name: group, widget: string, required: false }
+                  - { label: סוג, name: kind, widget: select, options: [ { label: "בחירה", value: choose }, { label: "כלול (ללא בחירה)", value: fixed }, { label: "תוספות בתשלום", value: addons } ] }
+                  - { label: כמה לבחירה, name: max, widget: number, value_type: int, required: false }
+                  - { label: מינימום לבחירה, name: min, widget: number, value_type: int, required: false }
+                  - { label: בחירה לא חובה, name: optional, widget: boolean, required: false, default: false }
+                  - { label: הערה, name: note, widget: string, required: false }
+                  - label: מנות
+                    name: items
+                    widget: list
+                    summary: "{{fields.name}}"
+                    fields:
+                      - { label: שם המנה, name: name, widget: string }
+                      - { label: "מומלץ לתפריט ההתחלתי ('בואו נעצב לכם אירוע')", name: rec, widget: boolean, required: false }
+                      - { label: תיאור, name: desc, widget: string, required: false }
+                      - { label: "תת-כותרת (למשל: בשרי / דגים)", name: cat, widget: string, required: false }
+                      - { label: תמונה לתצוגה מקדימה, name: image, widget: image, required: false }
+                      - { label: "תוספת מחיר (₪)", name: price, widget: number, required: false }
+                      - { label: מחיר לפי, name: unit, widget: select, required: false, options: [ { label: "למנה", value: portion }, { label: "לאירוע", value: event } ] }
+              - { label: כללים ותקנון, name: terms, widget: list, field: { label: סעיף, name: t, widget: text } }

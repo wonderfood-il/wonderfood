@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WonderFood – הזמנות ופניות לטיפול</title>
+<style>
+:root{--bg:#f4efe6;--card:#fffdf9;--ink:#4a3f37;--mute:#7a6a5c;--line:#e6dccb;--ok:#2f6b45;--warn:#a4442f;--gold:#c9a96e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Assistant","Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;background:rgba(255,253,249,.97);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+h1{margin:0;font-size:20px;color:#5b4e45}
+.count{font-weight:700;color:var(--warn)}.count.zero{color:var(--ok)}
+main{max-width:1000px;margin:auto;padding:16px 18px 60px}
+.btn{border:1px solid #d8c9b1;background:#fff;color:#5b4e45;border-radius:999px;padding:8px 16px;font:700 14.5px inherit;font-family:inherit;cursor:pointer;min-height:40px}
+.btn.main{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.warn{color:var(--warn);border-color:#e3b9ad}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:1px solid #d8c9b1;background:#fff;border-radius:999px;padding:7px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer;color:#5b4e45}
+.tab.on{background:#5b4e45;border-color:#5b4e45;color:#fff}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;display:grid;gap:6px}
+.lead.new{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kind{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:#efe6d8}
+.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-start:auto}
+.st.new{background:#fbe6e1;color:var(--warn)}.st.handled{background:#e3f1e8;color:var(--ok)}
+.name{font-size:18px;font-weight:700}
+.meta{color:var(--mute);font-size:14px}
+.note{white-space:pre-wrap;font-size:14.5px;background:#f7f1e7;border-radius:10px;padding:8px 10px;max-height:160px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.acts a{text-decoration:none}
+.login{max-width:420px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
+.login input{font:16px inherit;font-family:inherit;padding:10px 12px;border:1px solid #d8c9b1;border-radius:10px}
+.err{color:var(--warn);font-weight:600;min-height:1.4em}
+.empty{text-align:center;color:var(--mute);padding:40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <h1>הזמנות ופניות לטיפול</h1>
+  <p class="meta">הסיסמה היא ה-ADMIN_KEY שהוגדר ב-Cloudflare. היא נשמרת רק במכשיר הזה.</p>
+  <input id="key" type="password" autocomplete="current-password" placeholder="סיסמה" aria-label="סיסמה">
+  <button class="btn main" id="go" type="button">כניסה</button>
+  <p class="err" id="lerr" role="alert"></p>
+</section>
+<div id="app" hidden>
+<header>
+  <h1>הזמנות ופניות</h1>
+  <span class="count" id="count"></span>
+  <button class="btn" id="refresh" type="button">רענון</button>
+  <button class="btn" id="logout" type="button">יציאה</button>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-f="new" type="button">מחכות לטיפול</button>
+    <button class="tab" data-f="all" type="button">הכול</button>
+    <button class="tab" data-f="handled" type="button">טופלו</button>
+  </div>
+  <div id="list" aria-live="polite"></div>
+</main>
+</div>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const KIND = { order: 'הזמנה', contact: 'פנייה', datecheck: 'בדיקת תאריך' };
+  let KEY = '', LEADS = [], filter = 'new';
+  try { KEY = localStorage.getItem('wf_admin_key') || ''; } catch (e) {}
+  const api = (method, body) => fetch('/api/leads', { method, headers: { 'x-admin-key': KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then(async r => ({ status: r.status, j: await r.json().catch(() => ({})) }));
+  const when = t => new Date(t).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+  async function load() {
+    const { status, j } = await api('GET');
+    if (status === 401) { logout('סיסמה שגויה'); return; }
+    if (status === 501) { logout('המערכת עוד לא הוגדרה ב-Cloudflare (ADMIN_KEY)'); return; }
+    if (!j.ok) { $('#list').innerHTML = '<p class="empty">טעינה נכשלה – נסו "רענון"</p>'; return; }
+    LEADS = j.leads; $('#login').hidden = true; $('#app').hidden = false; draw();
+  }
+  function draw() {
+    const n = LEADS.filter(l => l.status === 'new').length;
+    $('#count').textContent = n ? `${n} מחכות לטיפול` : 'הכול טופל ✓'; $('#count').classList.toggle('zero', !n);
+    document.title = (n ? `(${n}) ` : '') + 'WonderFood – הזמנות ופניות';
+    const list = LEADS.filter(l => filter === 'all' || l.status === filter);
+    $('#list').innerHTML = list.length ? list.map(l => {
+      const tel = String(l.phone || '').replace(/[^\d+]/g, ''), wa = tel.replace(/^0/, '972').replace(/\D/g, '');
+      return `<article class="lead ${l.status}" data-id="${esc(l.id)}">
+        <div class="top"><span class="kind">${KIND[l.kind] || 'פנייה'}</span><span class="meta">${when(l.created)}</span><span class="st ${l.status}">${l.status === 'new' ? `מחכה לטיפול${l.reminders ? ` · ${l.reminders} תזכורות` : ''}` : `טופל${l.handledAt ? ' · ' + when(l.handledAt) : ''}`}</span></div>
+        <div class="name">${esc(l.name)}</div>
+        <div class="meta">${[l.menu, l.date, l.guests ? l.guests + ' סועדים' : '', l.email].filter(Boolean).map(esc).join(' · ')}</div>
+        ${l.note ? `<div class="note">${esc(l.note)}</div>` : ''}
+        <div class="acts">
+          <a class="btn" href="tel:${esc(tel)}">📞 ${esc(l.phone)}</a>
+          <a class="btn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
+          ${l.status === 'new' ? `<button class="btn main" data-a="handled" type="button">חזרתי ללקוח ✓</button>` : `<button class="btn" data-a="new" type="button">החזרה לטיפול</button>`}
+          <button class="btn warn" data-a="delete" type="button">מחיקה</button>
+        </div></article>`;
+    }).join('') : `<p class="empty">${filter === 'new' ? 'אין פניות שמחכות לטיפול ✓' : 'אין כאן כלום'}</p>`;
+  }
+  function logout(msg) { KEY = ''; try { localStorage.removeItem('wf_admin_key'); } catch (e) {} $('#app').hidden = true; $('#login').hidden = false; $('#lerr').textContent = msg || ''; }
+  $('#go').addEventListener('click', () => { KEY = $('#key').value.trim(); if (!KEY) return; try { localStorage.setItem('wf_admin_key', KEY); } catch (e) {} load(); });
+  $('#key').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
+  $('#refresh').addEventListener('click', load);
+  $('#logout').addEventListener('click', () => logout(''));
+  document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.closest('[data-f]'); if (!t) return; filter = t.dataset.f; document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t)); draw(); });
+  $('#list').addEventListener('click', async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const id = b.closest('[data-id]').dataset.id, a = b.dataset.a;
+    if (a === 'delete' && !window.confirm('למחוק את הפנייה מהרשימה? אי אפשר לבטל.')) return;
+    b.disabled = true;
+    const { j } = await api('POST', { id, action: a });
+    if (!j.ok) { b.disabled = false; alert('הפעולה נכשלה – נסו שוב'); return; }
+    if (a === 'delete') LEADS = LEADS.filter(l => l.id !== id); else LEADS = LEADS.map(l => l.id === id ? j.lead : l);
+    draw();
+  });
+  if (KEY) load();
+  setInterval(() => { if (KEY && !document.hidden) load(); }, 60000);
+}
+</script>
+</body>
+</html>

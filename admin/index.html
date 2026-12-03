@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול האתר · WonderFood</title>
+<link rel="icon" href="../images/favicon.png">
+<link rel="cms-config-url" type="text/yaml" href="config.yml">
+<style>body{direction:rtl}#wf-msg{font:18px system-ui,Arial,sans-serif;text-align:center;padding:60px 20px;color:#4a3f37}</style>
+<script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+<div id="wf-msg">טוען את ממשק הניהול…</div>
+<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+fetch('/api/cms', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+  if (!c.repo) { document.getElementById('wf-msg').textContent = 'ממשק הניהול עוד לא הוגדר (חסר GITHUB_REPO בהגדרות האתר ב-Cloudflare).'; return; }
+  document.getElementById('wf-msg').remove();
+  CMS.init({ config: { backend: { name: 'github', repo: c.repo, branch: c.branch || 'main', base_url: location.origin, auth_endpoint: 'api/auth' } } });
+}).catch(function () { document.getElementById('wf-msg').textContent = 'לא ניתן לטעון את ממשק הניהול. נסו לרענן.'; });
+</script>
+</body>
+</html>
